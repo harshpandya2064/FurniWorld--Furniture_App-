@@ -1,0 +1,33 @@
+{% extends 'admin_header.html' %}
+{% block body %}
+            
+            <div class="container">
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th class="col">Sno</th>
+                            <th class="col">ID</th>
+                            <th class="col">First Name</th>
+                            <th class="col">Last Name</th>
+                            <th class="col">Email</th>
+                            <th class="col">Message</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for contact in contactss %}
+                        <tr>
+                            <th scope="row">{{loop.index}}</th>
+                            <td>{{contact.id}}</td>
+                            <td>{{contact.first_name}}</td>
+                            <td>{{contact.last_name}}</td>
+                            <td>{{contact.email}}</td>
+                            <td>{{contact.message}}</td>
+                           
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+{% endblock body %}

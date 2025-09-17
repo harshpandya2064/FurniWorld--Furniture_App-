@@ -1,0 +1,57 @@
+{% extends 'admin_header.html' %}
+{% block body %}
+    
+    <div class="container my-4">
+        <div class="row justify-content-center g-4">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card w-75 mx-auto">
+                    <img src="{{ url_for('static',filename='images/users.png') }}" class="card-img-top" alt="Users">
+                    <div class="card-body text-center">
+                        <a href="/dashboard/users" class="btn btn-dark btn-sm">Manage Users</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card w-75 mx-auto">
+                    <img src="{{ url_for('static',filename='images/products.png') }}" class="card-img-top"
+                        alt="Products">
+                    <div class="card-body text-center">
+                        <a href="/dashboard/products" class="btn btn-dark btn-sm">Manage Products</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card w-75 mx-auto">
+                    <img src="{{ url_for('static',filename='images/cart_ad.png') }}" class="card-img-top" alt="Cart">
+                    <div class="card-body text-center">
+                        <a href="/dashboard/cart" class="btn btn-dark btn-sm">Manage Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card w-75 mx-auto">
+                    <img src="{{ url_for('static',filename='images/orders.png') }}" class="card-img-top" alt="Orders">
+                    <div class="card-body text-center">
+                        <a href="/dashboard/orders" class="btn btn-dark btn-sm">Manage Orders</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card w-75 mx-auto">
+                    <img src="{{ url_for('static',filename='images/contacts.png') }}" class="card-img-top"
+                        alt="Contacts">
+                    <div class="card-body text-center">
+                        <a href="/dashboard/contacts" class="btn btn-dark btn-sm">Manage Contacts</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    
+{% endblock body %}

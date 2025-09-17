@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore - FurniWorld</title>
+  <link href="{{ url_for('static', filename='css/bootstrap.min.css') }}" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #fdfdfd;
+      color: #333;
+    }
+
+    .hero {
+      background: url("{{ url_for('static', filename='images/explore-hero.jpg') }}") no-repeat center center/cover;
+      color: white;
+      text-align: center;
+      padding: 120px 20px;
+      border-radius: 20px;
+      margin-bottom: 50px;
+      position: relative;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0, 0, 0, 0.45);
+      border-radius: 20px;
+    }
+
+    .hero h1,
+    .hero p {
+      position: relative;
+      z-index: 2;
+    }
+
+    .section-title {
+      font-weight: 600;
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 2rem;
+    }
+
+    .card {
+      border: none;
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    }
+
+    .card img {
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .offers {
+      background: #f8f9fa;
+      padding: 50px;
+      border-radius: 15px;
+    }
+
+    .btn-primary {
+      background-color: #2b3a55;
+      border: none;
+      border-radius: 30px;
+      padding: 10px 25px;
+    }
+
+    .btn-primary:hover {
+      background-color: #1d283e;
+    }
+
+    .btn-outline-secondary {
+      border-radius: 30px;
+      padding: 10px 25px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+
+    <!-- Hero Banner -->
+    <div class="hero">
+      <h1 class="fw-bold display-4">Explore FurniWorld</h1>
+      <p class="lead">Discover furniture that matches your lifestyle</p>
+    </div>
+
+    <!-- Featured Categories -->
+    <div class="mb-5">
+      <h2 class="section-title">🛋 Featured Categories</h2>
+      <p class="section-subtitle">Find furniture by category for every space in your home</p>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card">
+            <img src="{{ url_for('static', filename='images/sofa.jpg') }}" class="card-img-top" alt="Sofas">
+            <div class="card-body text-center">
+              <h5>Sofas & Seating</h5>
+              <p class="text-muted small">Comfort that brings people together.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card">
+            <img src="{{ url_for('static', filename='images/bed.jpg') }}" class="card-img-top" alt="Beds">
+            <div class="card-body text-center">
+              <h5>Beds & Mattresses</h5>
+              <p class="text-muted small">Sleep better, live better.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card">
+            <img src="{{ url_for('static', filename='images/table.jpg') }}" class="card-img-top" alt="Tables">
+            <div class="card-body text-center">
+              <h5>Tables & Desks</h5>
+              <p class="text-muted small">Perfect balance of style and utility.</p>
+            </div>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card">
+            <img src="{{ url_for('static', filename='images/storage.jpg') }}" class="card-img-top" alt="Storage">
+            <div class="card-body text-center">
+              <h5>Storage Solutions</h5>
+              <p class="text-muted small">Smart designs for organized living.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Offers -->
+    <div class="offers mb-5 text-center">
+      <h2 class="section-title">💸 Special Offers</h2>
+      <p class="section-subtitle">Save more with our exclusive deals</p>
+      <p><strong>Summer Sale:</strong> Up to <span class="text-success">40% Off</span> on Living Room Furniture</p>
+      <p><strong>Festive Discount:</strong> Buy 1 Bed, Get 20% Off on a Mattress</p>
+    </div>
+
+    <!-- Inspiration -->
+    <div class="mb-5">
+      <h2 class="section-title">🏡 Curated Inspiration</h2>
+      <p class="section-subtitle">Style guides to inspire your perfect home</p>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="card p-3 text-center">
+            <h5>Minimalist Living</h5>
+            <p class="text-muted">Clean lines, calm vibes.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 text-center">
+            <h5>Luxury Bedrooms</h5>
+            <p class="text-muted">Create your personal retreat.</p>
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card p-3 text-center">
+            <h5>Work-from-Home</h5>
+            <p class="text-muted">Comfort meets productivity.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CTA -->
+    <div class="text-center py-4">
+      <h3 class="fw-bold">Style your dream home today</h3>
+      <a href="/shop" class="btn btn-primary btn-lg mt-3">Shop Now</a>
+      <a href="/blogs" class="btn btn-outline-secondary btn-lg mt-3">Get Inspired</a>
+    </div>
+
+  </div>
+</body>
+</html>

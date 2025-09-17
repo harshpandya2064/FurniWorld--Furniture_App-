@@ -1,0 +1,51 @@
+{% extends 'admin_header.html' %}
+{% block body %}
+  
+    {% for order in orders %}
+      <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-secondary text-white">
+          <strong>Order ID : {{ order.id }}</strong>   
+          <span class="float-end">Status: {{ order.order_status }}</span>
+        </div>
+        <div class="card-body">
+          <p><b>Name:</b> {{ order.fname }} {{ order.lname }}</p>
+          <p><b>Address:</b> {{ order.address }}</p>
+          <p><b>Payment Method:</b> {{ order.payment_method }}</p>
+          <p><b>Total:</b> ₹{{ order.total }}</p>
+          <p><b>Order Date:</b> {{ order.order_date }}</p>
+
+          <h5>Items:</h5>
+          <table class="table table-bordered">
+            <thead>
+              <tr>
+                <th>Product ID</th>
+                <th>Title</th>
+                <th>Image</th>
+                <th>Quantity</th>
+                <th>Total Price</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in order.order_items %}
+              <tr>
+                <td>{{ item.product.id }}</td>
+                <td>{{ item.product.title }}</td>
+                <td><img src="{{ url_for('static', filename = 'images/' + item.product.img) }}" alt="{{ item.product.title }}" width="60"></td>
+                <td>{{ item.quantity }}</td>
+                <td>₹{{ item.total_price }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+
+          <a href="/orders/edit/{{ order.id }}" class="btn btn-primary btn-sm">Edit</a>
+          <a href="/orders/delete/{{ order.id }}" class="btn btn-danger btn-sm">Delete</a>
+        </div>
+      </div>
+    {% else %}
+      <p class="text-center">No orders found</p>
+    {% endfor %}
+  </div>
+
+{% endblock body %}
+

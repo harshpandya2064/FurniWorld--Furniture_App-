@@ -1,0 +1,154 @@
+{% extends 'header.html' %}
+{% block body %}
+
+<!-- Start Hero Section -->
+<div class="hero">
+  <div class="container">
+    <div class="row justify-content-between">
+      <div class="col-lg-5">
+        <div class="intro-excerpt">
+          <h1>Cart</h1>
+        </div>
+      </div>
+      <div class="col-lg-7">
+
+      </div>
+    </div>
+  </div>
+</div>
+<!-- End Hero Section -->
+
+<div class="untree_co-section before-footer-section">
+  <div class="container">
+    <div class="row mb-5">
+        <div class="site-blocks-table">
+          <table class="table">
+            <thead>
+              <tr>
+                <th class="product-thumbnail">Image</th>
+                <th class="product-name">Product</th>
+                <th class="product-price">Price</th>
+                <th class="product-quantity">Quantity</th>
+                <th class="product-total">Total</th>
+                <th class="product-remove">Remove</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for item in cart_items %}
+
+              <tr>
+                <td class="product-thumbnail">
+                  <img src="{{ url_for('static',filename='images/' + item.product.img) }}" alt="Image"
+                    class="img-fluid">
+                </td>
+                <td class="product-name">
+                  <h2 class="h5 text-black">{{item.product.title}} 1</h2>
+                </td>
+                <td>{{item.product.price}}</td>
+                <td>
+                  <form action="/update/{{item.id}}" method="post" class="d-flex ">
+                    <div class="input-group mb-3 align-items-center quantity-container" style="max-width: 150px;">
+
+                      <div class="input-group-prepend">
+                        <button class="btn btn-outline-black decrease" type="button">&minus;</button>
+                      </div>
+
+                      <input type="number" name="quantity" class="form-control text-center quantity-amount"
+                        value="{{ item.quantity }}" min="1" required>
+
+                      <div class="input-group-append">
+                        <button class="btn btn-outline-black increase" type="button">&plus;</button>
+                      </div>
+
+                      <div class="input-group-append">
+                        <button class="btn btn-black btn-sm ml-2" type="submit">⟳</button>
+                      </div>
+                    </div>
+                  </form>
+                </td>
+
+                <td>{{item.total}}</td>
+                <td><a href="/delete/{{item.id}}" class="btn btn-danger btn-sm" style="background-color:red !important; color:white !important; padding:4px 8px; border-radius:4px;">X remove</a></td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </form>
+    </div>
+
+    <div class="row">
+      <div class="col-md-6">
+        <div class="row mb-5">  
+           <a href="/shop"> <button class="btn btn-black btn-sm btn-block">Continue Shopping</button></a>
+        </div>
+        <div class="row">
+          <div class="col-md-12">
+            <label class="text-black h4" for="coupon">Coupon</label>
+            <p>Enter your coupon code if you have one.</p>
+          </div>
+          <div class="col-md-8 mb-3 mb-md-0">
+            <input type="text" class="form-control py-3" id="coupon" placeholder="Coupon Code">
+          </div>
+          <div class="col-md-4">
+            <button class="btn btn-black">Apply Coupon</button>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-6 pl-5">
+        <div class="row justify-content-end">
+          <div class="col-md-7">
+            <div class="row">
+              <div class="col-md-12 text-right border-bottom mb-5">
+                <h3 class="text-black h4 text-uppercase">Cart Totals</h3>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <div class="col-md-6">
+                <span class="text-black">Subtotal</span>
+              </div>
+              <div class="col-md-6 text-right">
+                <strong class="text-black">RS.{{subtotal}}.00</strong>
+              </div>
+            </div>
+            <div class="row mb-5">
+              <div class="col-md-6">
+                <span class="text-black">Total</span>
+              </div>
+              <div class="col-md-6 text-right">
+                <strong class="text-black">RS.{{subtotal}}.00</strong>
+              </div>
+            </div>
+
+            <div class="row">
+              <div class="col-md-12">
+                <a href="/checkout"><button class="btn btn-black btn-lg py-3 btn-block" >Proceed To Checkout</button></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock body %}
+
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".decrease").forEach(btn => {
+      btn.addEventListener("click", function () {
+        let input = this.closest(".quantity-container").querySelector(".quantity-amount");
+        let value = parseInt(input.value) || 1;
+        if (value > 1) input.value = value - 1;
+      });
+    });
+
+    document.querySelectorAll(".increase").forEach(btn => {
+      btn.addEventListener("click", function () {
+        let input = this.closest(".quantity-container").querySelector(".quantity-amount");
+        let value = parseInt(input.value) || 1;
+        input.value = value + 1;
+      });
+    });
+  });
+</script>

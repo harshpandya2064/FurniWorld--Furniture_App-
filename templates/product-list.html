@@ -1,0 +1,38 @@
+{% extends 'admin_header.html' %}
+{% block body %}
+    
+            <div class="container">
+                
+                <a href="/products/edit/0"><button type="submit" class=" btn-primary">Add New Product</button></a><br><br>
+
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th class="col">Sno</th>
+                            <th class="col">ID</th>
+                            <th class="col">Title</th>
+                            <th class="col">Image</th>
+                            <th class="col">Price</th>
+                            <th class="col">Edit</th>
+                            <th class="col">Delete</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for product in products %}
+                        <tr>
+                            <th scope="row">{{loop.index}}</th>
+                            <td>{{product.id}}</td>
+                            <td>{{product.title}}</td>
+                            <td>{{product.img}}</td>
+                            <td>{{product.price}}</td>
+                            <td><a href="/products/edit/{{product.id}}" type="button" class="btn btn-primary">Edit</a></td>
+                            <td><a href="/products/delete/{{product.id}}" type="button" class="btn btn-danger">Delete</a></td>
+
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+
+                </table>
+            </div>
+
+{% endblock body %}

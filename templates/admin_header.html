@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Dashboard</title>
+
+    <!-- Bootstrap CSS  -->
+    <link href="{{ url_for('static',filename='css/bootstrap.min.css') }}" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="custom-navbar navbar navbar navbar-expand-md navbar-dark bg-dark" arial-label="Furni navigation bar">
+
+        <div class="container">
+            <a class="navbar-brand" href="dashboard.html">Admin Panel</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarsFurni"
+                aria-controls="navbarsFurni" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarsFurni">
+                <ul class="navbar-nav mx-auto">
+                    <li><a class="nav-link" href="/dashboard">Dashboard</a></li>
+                    <li><a class="nav-link" href="/dashboard/users">Users</a></li>
+                    <li><a class="nav-link" href="/dashboard/products">Products</a></li>
+                    <li><a class="nav-link" href="/dashboard/cart">Cart</a></li>
+                    <li><a class="nav-link" href="/dashboard/orders">Orders</a></li>
+                    <li><a class="nav-link" href="/dashboard/contacts">Contacts</a></li>
+                </ul>
+
+                <ul class="custom-navbar-cta navbar-nav mb-2 mb-md-0 ms-5">
+                    <li><a class="nav-link" href="/logout">Logout</a></li>
+
+                </ul>
+            </div>
+        </div>
+    </nav>                <br>
+
+    {% block body %}
+
+    {% endblock body %}
+</body>
+
+</html>

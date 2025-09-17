@@ -1,0 +1,182 @@
+{% extends 'header.html' %}
+{% block body %}
+
+<!-- Start Hero Section -->
+<div class="hero">
+	<div class="container">
+		<div class="row justify-content-between">
+			<div class="col-lg-5">
+				<div class="intro-excerpt">
+					<h1>Checkout</h1>
+				</div>
+			</div>
+			<div class="col-lg-7">
+
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End Hero Section -->
+
+<div class="untree_co-section">
+	<div class="container">
+		<div class="row mb-5">
+			<div class="col-md-12">
+				<div class="border p-4 rounded" role="alert">
+					Returning customer? <a href="#">Click here</a> to login
+				</div>
+			</div>
+		</div>
+		<form action="/checkout" method="post">
+			<div class="row">
+				<div class="col-md-6 mb-5 mb-md-0">
+					<h2 class="h3 mb-3 text-black">Billing Details</h2>
+					<div class="p-3 p-lg-5 border bg-white">
+						<div class="form-group">
+							<label for="country" class="text-black">Country <span class="text-danger">*</span></label>
+							<select name="country" id="country" class="form-control">
+								<option value="1">Select a country</option>
+								<option value="2">India</option>
+								<option value="3">Algeria</option>
+								<option value="4">Afghanistan</option>
+								<option value="5">Ghana</option>
+								<option value="6">Albania</option>
+								<option value="7">Bahrain</option>
+								<option value="8">Colombia</option>
+								<option value="9">Dominican Republic</option>
+								<option value="10">bangladesh</option>
+							</select>
+						</div>
+
+
+						<div class="form-group row">
+							<div class="col-md-6">
+								<label for="fname" class="text-black">First Name <span
+										class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="fname" name="fname">
+							</div>
+							<div class="col-md-6">
+								<label for="lname" class="text-black">Last Name <span
+										class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="lname" name="lname">
+							</div>
+						</div>
+
+						<div class="form-group row  mb-3">
+							<div class="col-md-12">
+								<label for="address" class="text-black">Address <span
+										class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="address" name="address"
+									placeholder="Street address">
+							</div>
+						</div>
+
+						<div class="form-group">
+							<input type="text" class="form-control"
+								placeholder="Apartment, suite, unit etc. (optional)">
+						</div>
+
+						<div class="form-group row">
+							<div class="col-md-6">
+								<label for="state" class="text-black">State<span class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="state" name="state">
+							</div>
+							<div class="col-md-6">
+								<label for="zipcode" class="text-black">Zip Code <span
+										class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="zipcode" name="zipcode">
+							</div>
+						</div>
+
+						<div class="form-group row mb-5">
+							<div class="col-md-6">
+								<label for="email" class="text-black">Email Address <span
+										class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="email" name="email">
+							</div>
+							<div class="col-md-6">
+								<label for="phoneno" class="text-black">Phone <span class="text-danger">*</span></label>
+								<input type="text" class="form-control" id="phoneno" name="phoneno"
+									placeholder="Phone Number">
+							</div>
+						</div>
+
+
+
+
+					</div>
+				</div>
+
+				<div class="col-md-6">
+
+					<div class="row mb-5">
+						<div class="col-md-12">
+							<h2 class="h3 mb-3 text-black">Coupon Code</h2>
+							<div class="p-3 p-lg-5 border bg-white">
+								<label for="c_code" class="text-black mb-3">Enter your coupon code if you have
+									one</label>
+								<div class="input-group w-75 couponcode-wrap">
+									<input type="text" class="form-control me-2" id="c_code" placeholder="Coupon Code"
+										aria-label="Coupon Code" aria-describedby="button-addon2">
+									<div class="input-group-append">
+										<button class="btn btn-black btn-sm" type="button"
+											id="button-addon2">Apply</button>
+									</div>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+					<div class="row mb-5">
+						<div class="col-md-12">
+							<h2 class="h3 mb-3 text-black">Your Order</h2>
+							<div class="p-3 p-lg-5 border bg-white">
+								<table class="table site-block-order-table mb-5">
+									<thead>
+										<th>Product</th>
+										<th>Total</th>
+									</thead>
+									<tbody>
+										{% for item in cart_items %}
+										<tr>
+											<td>{{ item.product.title }} <strong class="mx-2">x</strong> {{
+												item.quantity }}</td>
+											<td>₹{{ '%.2f' % (item.product.price * item.quantity) }}</td>
+										</tr>
+										{% endfor %}
+
+										<tr>
+											<td class="text-black font-weight-bold"><strong>Cart Subtotal</strong></td>
+											<td class="text-black">₹{{ '%.2f' % subtotal }}</td>
+										</tr>
+										<tr>
+											<td class="text-black font-weight-bold"><strong>Order Total</strong></td>
+											<td class="text-black font-weight-bold"><strong>₹{{ '%.2f' % subtotal
+													}}</strong></td>
+										</tr>
+
+
+									</tbody>
+								</table>
+
+								<div class="form-group">
+									<input type="radio" name="payment_method" value="Cash On Delivery" required>
+									<label class="text-black">Cash On Delivery</label>
+								</div><br>
+
+
+								<div class="form-group">
+									<button class="btn btn-black btn-lg py-3 btn-block">Place Order</button>
+								</div>
+
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</form>
+	</div>
+</div>
+{% endblock body %}

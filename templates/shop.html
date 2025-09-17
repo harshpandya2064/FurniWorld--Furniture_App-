@@ -1,0 +1,37 @@
+{% extends 'header.html' %}
+{% block body %}
+
+<div class="untree_co-section product-section before-footer-section">
+	<div class="container">
+		<div class="row">
+
+			{% for product in products %}
+			<div class="col-12 col-md-4 col-lg-3 mb-5 d-flex">
+				<div class="product-item flex-fill d-flex flex-column justify-content-between text-center"
+					style="min-height: 380px;">
+
+					<a href="#" class="w-100">
+						<div style="height: 240px; display:flex; align-items:center; justify-content:center;">
+							<img src="{{ url_for('static', filename='images/' + product.img) }}"
+								class="img-fluid product-thumbnail"
+								style="max-height: 220px; max-width: 100%; width: auto; height: auto; object-fit: contain;">
+						</div>
+					</a>
+
+					<div>
+						<h3 class="product-title">{{ product.title }}</h3>
+						<strong class="product-price">RS. {{ product.price }}</strong>
+					</div>
+
+					<div class="mt-2">
+						<a href="/add_to_cart/{{ product.id }}" class="btn btn-dark">
+							<img src="{{ url_for('static', filename='images/cross.svg') }}" class="img-fluid"
+								style="width:16px; height:16px;">
+							Add to Cart
+						</a>	
+					</div>
+				</div>
+			</div>
+			{% endfor %}
+	
+{% endblock body %}

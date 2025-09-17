@@ -1,0 +1,122 @@
+{% extends 'header.html' %}
+{% block body %}
+
+<!-- Start Hero Section -->
+<div class="hero">
+	<div class="container">
+		<div class="row justify-content-between">
+			<div class="col-lg-5">
+				<div class="intro-excerpt">
+					<h1>Services</h1>
+					<p class="mb-4">From custom furniture design to hassle-free delivery and installation, we bring comfort and style right to your home. 
+						Explore our range of services designed to make your shopping easy.</p>
+					<p><a href="/shop" class="btn btn-secondary me-2">Shop Now</a><a href="/explore"
+							class="btn btn-white-outline">Explore</a></p>
+				</div>
+			</div>
+			<div class="col-lg-7">
+				<div class="hero-img-wrap">
+					<img src="static/images/couch.png" class="img-fluid">
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End Hero Section -->
+
+
+
+<!-- Start Why Choose Us Section -->
+<div class="why-choose-section">
+	<div class="container">
+
+
+		<div class="row my-5">
+			<div class="col-6 col-md-6 col-lg-3 mb-4">
+				<div class="feature">
+					<div class="icon">
+						<img src="static/images/truck.svg" alt="Image" class="imf-fluid">
+					</div>
+					<h3>Fast &amp; Free Shipping</h3>
+					<p>Enjoy quick delivery at no extra cost, so your order reaches you faster and hassle-free.</p>
+				</div>
+			</div>
+
+			<div class="col-6 col-md-6 col-lg-3 mb-4">
+				<div class="feature">
+					<div class="icon">
+						<img src="static/images/bag.svg" alt="Image" class="imf-fluid">
+					</div>
+					<h3>Easy to Shop</h3>
+					<p>A simple and secure shopping experience to make your purchases smooth and effortless.</p>
+				</div>
+			</div>
+
+			<div class="col-6 col-md-6 col-lg-3 mb-4">
+				<div class="feature">
+					<div class="icon">
+						<img src="static/images/support.svg" alt="Image" class="imf-fluid">
+					</div>
+					<h3>24/7 Support</h3>
+					<p>Our dedicated team is always available to help, anytime you need assistance.</p>
+				</div>
+			</div>
+
+			<div class="col-6 col-md-6 col-lg-3 mb-4">
+				<div class="feature">
+					<div class="icon">
+						<img src="static/images/return.svg" alt="Image" class="imf-fluid">
+					</div>
+					<h3>Hassle Free Returns</h3>
+					<p>Easily return or exchange products with our quick and convenient return process.</p>
+				</div>
+			</div>
+
+
+		</div>
+
+	</div>
+</div>
+<!-- End Why Choose Us Section -->
+
+<!-- Start Product Section -->
+<div class="product-section pt-0">
+	<div class="container">
+		<div class="row">
+
+			<!-- Start Column 1 -->
+			<div class="col-md-12 col-lg-3 mb-5 mb-lg-0">
+				<h2 class="mb-4 section-title">Crafted with excellent material.</h2>
+				<p class="mb-4">Built with premium materials, our furniture combines durability with timeless style—made to last and crafted for your comfort. </p>
+				<p><a href="#" class="btn">Explore</a></p>
+			</div>
+			<!-- End Column 1 -->
+
+			<!-- Start Column 2 -->
+			{% for product in products %}
+
+			<div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0">
+				<div class="product-item">
+					<a href="#">
+						<img src="{{ url_for('static', filename='images/' + product.img) }}"
+							class="img-fluid product-thumbnail">
+					</a>
+					<h3 class="product-title">{{product.title}}</h3>
+					<strong class="product-price">RS.{{product.price}}</strong>
+					
+					<div class="mt-2">
+						<center>
+							<a href="/add_to_cart/{{product.id}}" class="btn btn-dark">
+								<img src="{{ url_for('static', filename='images/cross.svg') }}" class="img-fluid"> Add to
+								Cart
+							</a>
+					</center>
+					</div>
+				</div><br><br><br><br>
+
+			</div>
+			{% endfor %}
+			<!-- End Column 2 -->
+
+
+{% endblock body %}
