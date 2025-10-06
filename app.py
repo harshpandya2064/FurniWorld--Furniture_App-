@@ -311,7 +311,7 @@ def admin_login():
         else:
             flash('invalid username or password','danger')
     
-    return render_template('admin-login.html')
+    return render_template('admin_login.html')
 
 @app.route('/dashboard')
 def dashboard():
@@ -466,6 +466,14 @@ def contacts():
     contactss = Contacts.query.all()
 
     return render_template('contact_list.html',contactss=contactss)
+
+@app.route('/ad_logout')
+def ad_logout():
+    if 'user' in session:
+        session.pop('user')
+        flash('You have been logged out', 'info')
+        return redirect('/admin_login')
+
 
 if __name__=='__main__':
     app.run(debug=True)
